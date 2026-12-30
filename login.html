@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Al-Shifa SMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<header class="pub-head"><div class="wrap">
+  <a class="brand" href="home.html" style="margin:0">Al-Shifa SMS</a>
+  <nav class="pub-nav" aria-label="Main"><a href="home.html">Home</a><a href="pricing.html">Pricing</a><a href="signup.html">Sign up</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero"><h1>Login</h1>
+  <p class="lede">When the Django server is running, this logs you in with a real account. Otherwise pick a demo role to explore.</p></section>
+  <div class="card" style="max-width:480px">
+    <form id="lf" novalidate>
+      <div class="field"><label for="name">Email / display name *</label><input id="name" type="text" required><p class="err" id="name-err" hidden></p></div>
+      <div class="field"><label for="pw">Password (server mode only)</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="role">Demo role *</label>
+        <select id="role">
+          <option>Admin</option><option>Teacher</option><option>Student</option><option>Parent</option>
+        </select></div>
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <p class="err" id="err" hidden></p>
+    </form>
+  </div>
+</main>
+<footer class="pub-foot"><div class="wrap">Al-Shifa SMS — demonstration project. Passwords are hashed by Django; this demo page never stores one.</div></footer>
+<script>
+document.getElementById("lf").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById("name"), pw = document.getElementById("pw"),
+      err = document.getElementById("name-err"), gerr = document.getElementById("err");
+  err.hidden = true; gerr.hidden = true;
+  if (!name.value.trim()) { err.textContent = "Please enter your email or display name."; err.hidden = false; return; }
+  // Try the real Django login first; fall back to the demo role switcher.
+  fetch("api/auth/login/", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: name.value.trim(), password: pw.value })
+  }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (res) {
+      if (res.ok) {
+        localStorage.setItem("sms.user", JSON.stringify({ name: res.d.data.username, role: res.d.data.role }));
+        location.href = "index.html";
+      } else if (pw.value) {
+        gerr.textContent = res.d.error.message; gerr.hidden = false;
+      } else {
+        localStorage.setItem("sms.user", JSON.stringify({ name: name.value.trim(), role: document.getElementById("role").value }));
+        location.href = "index.html";
+      }
+    })
+    .catch(function () {
+      localStorage.setItem("sms.user", JSON.stringify({ name: name.value.trim(), role: document.getElementById("role").value }));
+      location.href = "index.html";
+    });
+});
+</script>
+</body>
+</html>

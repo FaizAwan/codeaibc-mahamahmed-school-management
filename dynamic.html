@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make this DYNAMIC — Al-Shifa HMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<header class="pub-head"><div class="wrap">
+  <a class="brand" href="home.html" style="margin:0">Al-Shifa HMS</a>
+  <nav class="pub-nav" aria-label="Main"><a href="index.html">Back to the app</a><a href="pricing.html">Pricing</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero"><h1>Do you want to make this DYNAMIC?</h1>
+  <p class="lede">Right now this hospital system is a front end only. Here is exactly where your data lives and what it takes to go live.</p></section>
+
+  <div class="card">
+    <h2>Where the data lives today</h2>
+    <p>Every record you create is saved in <strong>this browser's localStorage</strong> on this computer only. That means:</p>
+    <ul class="steps">
+      <li>Data is visible only in this browser — nobody else can see it, and it disappears if you clear browser data.</li>
+      <li>There are no real logins: the role switcher is a demo label, not security.</li>
+      <li>Only one person can use it at a time.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>The next step: Python and PostgreSQL</h2>
+    <p>To make the system dynamic — real logins, many users at once, and data safe on a server — the same screens connect to a Python backend with a PostgreSQL database:</p>
+    <ol class="steps">
+      <li><strong>Database first.</strong> Create a PostgreSQL table for each module (patients, doctors, admissions, bills and so on) with proper keys and relationships. The storage file <code>js/data.js</code> already defines exactly these operations: list, get, create, update, remove.</li>
+      <li><strong>Build the API.</strong> A Python backend (Flask or FastAPI) exposes each operation as a secure endpoint with validation, so <code>js/data.js</code> swaps localStorage calls for <code>fetch()</code> calls — the screens do not change.</li>
+      <li><strong>Real logins.</strong> Add user accounts with hashed passwords and roles (admin, doctor, nurse, lab, pharmacist, cashier, patient). Every screen checks the role on the server, not just in the browser.</li>
+      <li><strong>Move to a live server.</strong> Deploy the app and database to a host so many staff can use the system at the same time from any device, with backups.</li>
+      <li><strong>Migrate the data.</strong> Export your JSON from this demo and import it into the new PostgreSQL tables.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>What stays the same</h2>
+    <p>All 32 module screens, the business rules (one patient per bed, bills that total every charge, cancel-and-reverse instead of delete) and the audit log carry over unchanged — only the storage layer underneath is replaced.</p>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="index.html">Back to the demo app</a></p>
+  </div>
+</main>
+<footer class="pub-foot"><div class="wrap">Al-Shifa HMS — demonstration project.</div></footer>
+</body>
+</html>

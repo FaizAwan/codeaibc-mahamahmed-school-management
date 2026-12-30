@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Al-Shifa HMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<header class="pub-head"><div class="wrap">
+  <a class="brand" href="home.html" style="margin:0">Al-Shifa HMS</a>
+  <nav class="pub-nav" aria-label="Main">
+    <a href="home.html">Home</a><a href="about.html">About</a><a href="features.html">Features</a>
+    <a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact Us</a><a href="pricing.html">Pricing</a>
+    <a href="login.html">Login</a><a class="btn btn-primary btn-sm" href="index.html">Open the demo app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero"><h1>Contact Us</h1>
+  <p class="lede">Send a message and it will appear in the demo app under Admin, then Contact messages.</p></section>
+  <div class="card" style="max-width:560px">
+    <p class="notice">Demo only: the message is saved in this browser's localStorage, never sent anywhere.</p>
+    <form id="cf" novalidate>
+      <div class="field"><label for="n">Your name *</label><input id="n" type="text" required><p class="err" id="n-err" hidden></p></div>
+      <div class="field"><label for="e">Email *</label><input id="e" type="email" required><p class="err" id="e-err" hidden></p></div>
+      <div class="field"><label for="s">Subject *</label><input id="s" type="text" required><p class="err" id="s-err" hidden></p></div>
+      <div class="field"><label for="m">Message *</label><textarea id="m" required></textarea><p class="err" id="m-err" hidden></p></div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p id="ok" role="status" style="color:var(--ok);margin-top:12px" hidden>Thank you — your message was saved to the demo inbox.</p>
+    </form>
+  </div>
+</main>
+<footer class="pub-foot"><div class="wrap">Al-Shifa HMS — demonstration project. No real patient data, no real payments.</div></footer>
+<script src="js/data.js"></script><script src="js/seed.js"></script>
+<script>
+document.getElementById("cf").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var f = [["n","text"],["e","email"],["s","text"],["m","text"]], ok = true;
+  f.forEach(function (p) {
+    var el = document.getElementById(p[0]), err = document.getElementById(p[0] + "-err"), v = el.value.trim(), msg = "";
+    if (!v) msg = "This field is required.";
+    else if (p[1] === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Enter a valid email address.";
+    err.textContent = msg; err.hidden = !msg; if (msg) ok = false;
+  });
+  if (!ok) return;
+  var rows = JSON.parse(localStorage.getItem("hms.v1.messages") || "[]");
+  var id = rows.reduce(function (m, r) { return Math.max(m, r.id || 0); }, 0) + 1;
+  rows.unshift({ id: id, createdAt: new Date().toISOString(), name: n.value.trim(), email: e.value.trim(),
+    subject: s.value.trim(), message: m.value.trim(), date: new Date().toISOString().slice(0, 10), status: "New" });
+  localStorage.setItem("hms.v1.messages", JSON.stringify(rows));
+  Store.audit("create", "messages", id, "from public contact page");
+  this.reset(); document.getElementById("ok").hidden = false;
+});
+</script>
+</body>
+</html>

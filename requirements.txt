@@ -1,0 +1,6 @@
+flask-sqlalchemy
+django
+dj-database-url
+whitenoise
+psycopg[binary]
+gunicorn

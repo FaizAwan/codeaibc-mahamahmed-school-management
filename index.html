@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Shifa School Management — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div id="sidebarNav"></div>
+    <div class="sidebar-foot">
+      <button class="btn btn-sm" id="exportBtn">Export data (JSON)</button>
+      <button class="btn btn-sm" id="importBtn">Import data (JSON)</button>
+      <button class="btn btn-sm" id="resetBtn">Reset demo data</button>
+      <button class="btn btn-sm" id="logoutBtn">Log out</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </aside>
+  <div>
+    <header class="topbar">
+      <a class="btn btn-primary btn-sm" href="dynamic.html">Do you want to make this DYNAMIC?</a>
+      <span class="who" id="who"></span>
+    </header>
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

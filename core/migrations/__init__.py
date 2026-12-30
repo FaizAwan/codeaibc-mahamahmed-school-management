@@ -1,0 +1,1 @@
+# migrations package (run `python manage.py makemigrations core` to generate 0001_initial.py)

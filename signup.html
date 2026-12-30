@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — Al-Shifa HMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+<header class="pub-head"><div class="wrap">
+  <a class="brand" href="home.html" style="margin:0">Al-Shifa HMS</a>
+  <nav class="pub-nav" aria-label="Main"><a href="home.html">Home</a><a href="pricing.html">Pricing</a><a href="login.html">Login</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero"><h1>Sign up</h1>
+  <p class="lede">Create a demo hospital tenant. Nothing is charged and no real account is made.</p></section>
+  <div class="card" style="max-width:480px">
+    <p class="notice">Demo only: no password is collected, no card details are taken, and the tenant is saved only in this browser.</p>
+    <form id="sf" novalidate>
+      <div class="field"><label for="h">Hospital name *</label><input id="h" type="text" required><p class="err" id="h-err" hidden></p></div>
+      <div class="field"><label for="a">Your name (admin) *</label><input id="a" type="text" required><p class="err" id="a-err" hidden></p></div>
+      <div class="field"><label for="e">Email *</label><input id="e" type="email" required><p class="err" id="e-err" hidden></p></div>
+      <div class="field"><label for="p">Plan</label><select id="p"><option>Starter</option><option>Standard</option><option>Enterprise</option></select></div>
+      <button class="btn btn-primary" type="submit">Create demo tenant</button>
+      <p id="ok" role="status" style="color:var(--ok);margin-top:12px" hidden>Demo tenant created — it now appears in the app under SaaS, then Tenants.</p>
+    </form>
+  </div>
+</main>
+<footer class="pub-foot"><div class="wrap">Al-Shifa HMS — demonstration project.</div></footer>
+<script src="js/data.js"></script><script src="js/seed.js"></script>
+<script>
+document.getElementById("sf").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var ids = ["h","a","e"], ok = true;
+  ids.forEach(function (i) {
+    var el = document.getElementById(i), err = document.getElementById(i + "-err"), v = el.value.trim(), msg = "";
+    if (!v) msg = "This field is required.";
+    else if (i === "e" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Enter a valid email address.";
+    err.textContent = msg; err.hidden = !msg; if (msg) ok = false;
+  });
+  if (!ok) return;
+  var rec = Store.create("tenants", { name: h.value.trim(), subdomain: h.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"), plan: p.value, status: "Active" });
+  Store.audit("signup", "tenants", rec.id, "demo sign-up from public site");
+  localStorage.setItem("hms.user", JSON.stringify({ name: a.value.trim(), role: "Admin" }));
+  this.reset(); document.getElementById("ok").hidden = false;
+});
+</script>
+</body>
+</html>
